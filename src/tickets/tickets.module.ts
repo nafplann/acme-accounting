@@ -3,6 +3,7 @@ import { TicketsController } from './tickets.controller';
 import { TicketsService } from './tickets.service';
 import { TicketRepository } from './repositories/ticket.repository';
 import { UserRepository } from './repositories/user.repository';
+import { CompanyRepository } from './repositories/company.repository';
 
 @Module({
   controllers: [TicketsController],
@@ -15,6 +16,10 @@ import { UserRepository } from './repositories/user.repository';
     {
       provide: 'USER_REPOSITORY',
       useClass: UserRepository,
+    },
+    {
+      provide: 'COMPANY_REPOSITORY',
+      useClass: CompanyRepository,
     },
   ],
   exports: [TicketsService],
