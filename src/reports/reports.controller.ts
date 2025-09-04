@@ -1,4 +1,4 @@
-import { Controller, Get, Post, HttpCode } from '@nestjs/common';
+import { Controller, Get, Post, HttpCode, Delete } from '@nestjs/common';
 import { ReportsService } from './reports.service';
 
 @Controller('api/v1/reports')
@@ -17,9 +17,19 @@ export class ReportsController {
   @Post()
   @HttpCode(201)
   async generate() {
-    await this.reportsService.accounts();
-    await this.reportsService.yearly();
-    await this.reportsService.fs();
+    // Run all reports in parallel for better performance
+    await Promise.all([
+      this.reportsService.accounts(),
+      this.reportsService.yearly(),
+      this.reportsService.fs(),
+    ]);
     return { message: 'finished' };
+  }
+
+  @Delete('cache')
+  @HttpCode(204)
+  clearCache() {
+    this.reportsService.clearCache();
+    return { message: 'cache cleared' };
   }
 }
