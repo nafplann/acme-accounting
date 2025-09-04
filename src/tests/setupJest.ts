@@ -1,4 +1,4 @@
-import { Test } from '@nestjs/testing';
+import { Test, TestingModule } from '@nestjs/testing';
 import { DestroyOptions } from 'sequelize';
 import { Model, ModelCtor } from 'sequelize-typescript';
 import { Company } from '../../db/models/Company';
@@ -6,16 +6,26 @@ import { Ticket } from '../../db/models/Ticket';
 import { User } from '../../db/models/User';
 import { DbModule } from '../db.module';
 
+let testingModule: TestingModule;
+
+beforeAll(async () => {
+  testingModule = await Test.createTestingModule({
+    imports: [DbModule],
+  }).compile();
+});
+
+afterAll(async () => {
+  if (testingModule) {
+    await testingModule.close();
+  }
+});
+
 beforeEach(async () => {
   jest.restoreAllMocks();
   await cleanTables();
 });
 
 export async function cleanTables() {
-  await Test.createTestingModule({
-    imports: [DbModule],
-  }).compile();
-
   const models: ModelCtor<Model>[] = [Ticket, User, Company];
   for (const model of models) {
     await cleanTable(model);
