@@ -15,15 +15,13 @@ export class ReportsController {
   }
 
   @Post()
-  @HttpCode(201)
-  async generate() {
-    // Run all reports in parallel for better performance
-    await Promise.all([
-      this.reportsService.accounts(),
-      this.reportsService.yearly(),
-      this.reportsService.fs(),
-    ]);
-    return { message: 'finished' };
+  @HttpCode(202)
+  generate() {
+    this.reportsService.start();
+    return {
+      message:
+        'Report generation started. Check status via GET /api/v1/reports',
+    };
   }
 
   @Delete('cache')

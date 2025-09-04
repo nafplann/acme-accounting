@@ -63,14 +63,27 @@ export class ReportsService {
 
   private async getCachedData(): Promise<CsvData[]> {
     const now = Date.now();
-    // Cache data for 5 minutes
-    if (this.cachedData && now - this.cacheTimestamp < 5 * 60 * 1000) {
+    const tenMinsAgo = 10 * 60 * 1000;
+
+    // Cache data for 10 minutes
+    if (this.cachedData && now - this.cacheTimestamp < tenMinsAgo) {
       return this.cachedData;
     }
 
     this.cachedData = await this.loadAllCsvData();
-    this.cacheTimestamp = now;
+    this.cacheTimestamp = Date.now();
     return this.cachedData;
+  }
+
+  start() {
+    void (async () => {
+      // init cache
+      await this.getCachedData();
+
+      await this.accounts();
+      await this.yearly();
+      await this.fs();
+    })();
   }
 
   async accounts() {
