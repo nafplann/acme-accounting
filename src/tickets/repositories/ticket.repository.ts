@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Ticket, TicketType } from '../../../db/models/Ticket';
+import { Ticket, TicketType, TicketStatus } from '../../../db/models/Ticket';
 import { Company } from '../../../db/models/Company';
 import { User } from '../../../db/models/User';
 import { ITicketRepository } from '../interfaces/ticket-repository.interface';
@@ -26,6 +26,21 @@ export class TicketRepository implements ITicketRepository {
     return await Ticket.findAll({
       where: { companyId, type },
     });
+  }
+
+  async resolveAllActiveTicketsForCompany(
+    companyId: number,
+  ): Promise<[number, Ticket[]]> {
+    return await Ticket.update(
+      { status: TicketStatus.resolved },
+      {
+        where: {
+          companyId,
+          status: TicketStatus.open,
+        },
+        returning: true,
+      },
+    );
   }
 
   async create(ticketData: Partial<Ticket>): Promise<Ticket> {
