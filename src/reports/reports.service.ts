@@ -21,7 +21,7 @@ export class ReportsService {
   private cachedData: CsvData[] | null = null;
   private cacheTimestamp: number = 0;
 
-  state(scope: string) {
+  state(scope: keyof typeof this.states): string {
     return this.states[scope];
   }
 

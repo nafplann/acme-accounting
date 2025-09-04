@@ -1,6 +1,10 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-require-imports */
+
 import { Test, TestingModule } from '@nestjs/testing';
 import { HealthcheckController } from './healthcheck.controller';
-import { User } from '../../db/models/User';
 
 // Mock the User model
 jest.mock('../../db/models/User', () => ({
@@ -9,7 +13,7 @@ jest.mock('../../db/models/User', () => ({
   },
 }));
 
-const MockUser = User as jest.Mocked<typeof User>;
+const mockFindAll = require('../../db/models/User').User.findAll;
 
 describe('HealthcheckController', () => {
   let controller: HealthcheckController;
@@ -33,15 +37,15 @@ describe('HealthcheckController', () => {
   describe('GET /api/v1/healthcheck', () => {
     it('should return OK: true when database connection is successful', async () => {
       // Arrange
-      MockUser.findAll.mockResolvedValue([]);
+      mockFindAll.mockResolvedValue([]);
 
       // Act
       const result = await controller.ping();
 
       // Assert
       expect(result).toEqual({ OK: true });
-      expect(MockUser.findAll).toHaveBeenCalledTimes(1);
-      expect(MockUser.findAll).toHaveBeenCalledWith();
+      expect(mockFindAll).toHaveBeenCalledTimes(1);
+      expect(mockFindAll).toHaveBeenCalledWith();
     });
 
     it('should return OK: true even when users exist in database', async () => {
@@ -50,32 +54,30 @@ describe('HealthcheckController', () => {
         { id: 1, name: 'Test User 1', role: 'accountant' },
         { id: 2, name: 'Test User 2', role: 'director' },
       ];
-      MockUser.findAll.mockResolvedValue(mockUsers as any);
+      mockFindAll.mockResolvedValue(mockUsers as any);
 
       // Act
       const result = await controller.ping();
 
       // Assert
       expect(result).toEqual({ OK: true });
-      expect(MockUser.findAll).toHaveBeenCalledTimes(1);
+      expect(mockFindAll).toHaveBeenCalledTimes(1);
     });
 
     it('should propagate database errors', async () => {
       // Arrange
-      MockUser.findAll.mockRejectedValue(
-        new Error('Database connection failed'),
-      );
+      mockFindAll.mockRejectedValue(new Error('Database connection failed'));
 
       // Act & Assert
       await expect(controller.ping()).rejects.toThrow(
         'Database connection failed',
       );
-      expect(MockUser.findAll).toHaveBeenCalledTimes(1);
+      expect(mockFindAll).toHaveBeenCalledTimes(1);
     });
 
     it('should handle database timeout errors', async () => {
       // Arrange
-      MockUser.findAll.mockRejectedValue(new Error('Connection timeout'));
+      mockFindAll.mockRejectedValue(new Error('Connection timeout'));
 
       // Act & Assert
       await expect(controller.ping()).rejects.toThrow('Connection timeout');
@@ -83,7 +85,7 @@ describe('HealthcheckController', () => {
 
     it('should handle authentication errors', async () => {
       // Arrange
-      MockUser.findAll.mockRejectedValue(new Error('Authentication failed'));
+      mockFindAll.mockRejectedValue(new Error('Authentication failed'));
 
       // Act & Assert
       await expect(controller.ping()).rejects.toThrow('Authentication failed');
@@ -91,7 +93,7 @@ describe('HealthcheckController', () => {
 
     it('should handle network errors', async () => {
       // Arrange
-      MockUser.findAll.mockRejectedValue(new Error('Network unreachable'));
+      mockFindAll.mockRejectedValue(new Error('Network unreachable'));
 
       // Act & Assert
       await expect(controller.ping()).rejects.toThrow('Network unreachable');
@@ -99,7 +101,7 @@ describe('HealthcheckController', () => {
 
     it('should call User.findAll exactly once per request', async () => {
       // Arrange
-      MockUser.findAll.mockResolvedValue([]);
+      mockFindAll.mockResolvedValue([]);
 
       // Act
       await controller.ping();
@@ -107,27 +109,27 @@ describe('HealthcheckController', () => {
       await controller.ping();
 
       // Assert
-      expect(MockUser.findAll).toHaveBeenCalledTimes(3);
+      expect(mockFindAll).toHaveBeenCalledTimes(3);
     });
   });
 
   describe('healthcheck purpose', () => {
     it('should verify database connectivity through User model', async () => {
       // Arrange
-      MockUser.findAll.mockResolvedValue([]);
+      mockFindAll.mockResolvedValue([]);
 
       // Act
       await controller.ping();
 
       // Assert
-      expect(MockUser.findAll).toHaveBeenCalled();
+      expect(mockFindAll).toHaveBeenCalled();
       // The healthcheck serves its purpose by attempting a database operation
       // If this succeeds, it means the database connection is working
     });
 
     it('should be suitable for load balancer health checks', async () => {
       // Arrange
-      MockUser.findAll.mockResolvedValue([]);
+      mockFindAll.mockResolvedValue([]);
 
       // Act
       const result = await controller.ping();
@@ -140,7 +142,7 @@ describe('HealthcheckController', () => {
 
     it('should be suitable for monitoring systems', async () => {
       // Arrange
-      MockUser.findAll.mockResolvedValue([]);
+      mockFindAll.mockResolvedValue([]);
 
       const startTime = Date.now();
 
@@ -160,7 +162,7 @@ describe('HealthcheckController', () => {
   describe('response format', () => {
     it('should always return an object with OK property', async () => {
       // Arrange
-      MockUser.findAll.mockResolvedValue([]);
+      mockFindAll.mockResolvedValue([]);
 
       // Act
       const result = await controller.ping();
@@ -174,7 +176,7 @@ describe('HealthcheckController', () => {
 
     it('should return a consistent response format', async () => {
       // Arrange
-      MockUser.findAll.mockResolvedValue([]);
+      mockFindAll.mockResolvedValue([]);
 
       // Act
       const result1 = await controller.ping();
@@ -187,7 +189,7 @@ describe('HealthcheckController', () => {
 
     it('should not return additional properties beyond OK', async () => {
       // Arrange
-      MockUser.findAll.mockResolvedValue([]);
+      mockFindAll.mockResolvedValue([]);
 
       // Act
       const result = await controller.ping();

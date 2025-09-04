@@ -1,9 +1,10 @@
+/* eslint-disable @typescript-eslint/unbound-method */
+
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConflictException } from '@nestjs/common';
 import { TicketsService } from './tickets.service';
 import { ITicketRepository } from './interfaces/ticket-repository.interface';
 import { IUserRepository } from './interfaces/user-repository.interface';
-import { ICompanyRepository } from './interfaces/company-repository.interface';
 import {
   TicketCategory,
   TicketStatus,
@@ -16,7 +17,6 @@ describe('TicketsService', () => {
   let service: TicketsService;
   let ticketRepository: jest.Mocked<ITicketRepository>;
   let userRepository: jest.Mocked<IUserRepository>;
-  let companyRepository: jest.Mocked<ICompanyRepository>;
 
   const mockTicketRepository = {
     findAll: jest.fn(),
@@ -62,7 +62,6 @@ describe('TicketsService', () => {
     service = module.get<TicketsService>(TicketsService);
     ticketRepository = module.get('TICKET_REPOSITORY');
     userRepository = module.get('USER_REPOSITORY');
-    companyRepository = module.get('COMPANY_REPOSITORY');
   });
 
   afterEach(() => {
@@ -93,7 +92,9 @@ describe('TicketsService', () => {
 
       // Assert
       expect(result).toEqual(mockTickets);
+
       expect(ticketRepository.findAll).toHaveBeenCalledWith(true);
+
       expect(ticketRepository.findAll).toHaveBeenCalledTimes(1);
     });
 

@@ -4,7 +4,6 @@ import { ReportsService } from './reports.service';
 
 describe('ReportsController', () => {
   let controller: ReportsController;
-  let reportsService: ReportsService;
 
   const mockReportsService = {
     state: jest.fn(),
@@ -24,7 +23,6 @@ describe('ReportsController', () => {
     }).compile();
 
     controller = module.get<ReportsController>(ReportsController);
-    reportsService = module.get<ReportsService>(ReportsService);
   });
 
   afterEach(() => {

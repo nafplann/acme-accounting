@@ -8,9 +8,9 @@ export class ReportsController {
   @Get()
   report() {
     return {
-      'accounts.csv': this.reportsService.state('accounts'),
-      'yearly.csv': this.reportsService.state('yearly'),
-      'fs.csv': this.reportsService.state('fs'),
+      'accounts.csv': this.reportsService.state('accounts' as const),
+      'yearly.csv': this.reportsService.state('yearly' as const),
+      'fs.csv': this.reportsService.state('fs' as const),
     };
   }
 

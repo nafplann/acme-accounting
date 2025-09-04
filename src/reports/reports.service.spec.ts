@@ -1,7 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ReportsService } from './reports.service';
 import * as fs from 'fs/promises';
-import * as path from 'path';
 
 // Mock fs module
 jest.mock('fs/promises');
@@ -41,9 +40,9 @@ describe('ReportsService', () => {
 
   describe('state', () => {
     it('should return idle state by default', () => {
-      expect(service.state('accounts')).toBe('idle');
-      expect(service.state('yearly')).toBe('idle');
-      expect(service.state('fs')).toBe('idle');
+      expect(service.state('accounts' as const)).toBe('idle');
+      expect(service.state('yearly' as const)).toBe('idle');
+      expect(service.state('fs' as const)).toBe('idle');
     });
   });
 
@@ -53,7 +52,7 @@ describe('ReportsService', () => {
       service.clearCache();
 
       // Verify cache is cleared (we can't directly test private properties, but we can test behavior)
-      expect(service.state('accounts')).toBe('idle');
+      expect(service.state('accounts' as const)).toBe('idle');
     });
   });
 
@@ -106,7 +105,7 @@ describe('ReportsService', () => {
     it('should update state during processing', async () => {
       await service.accounts();
 
-      const finalState = service.state('accounts');
+      const finalState = service.state('accounts' as const);
       expect(finalState).toMatch(/finished in \d+\.\d+/);
     });
   });
@@ -164,7 +163,7 @@ describe('ReportsService', () => {
     it('should update state during processing', async () => {
       await service.yearly();
 
-      const finalState = service.state('yearly');
+      const finalState = service.state('yearly' as const);
       expect(finalState).toMatch(/finished in \d+\.\d+/);
     });
   });
@@ -218,7 +217,7 @@ describe('ReportsService', () => {
     it('should update state during processing', async () => {
       await service.fs();
 
-      const finalState = service.state('fs');
+      const finalState = service.state('fs' as const);
       expect(finalState).toMatch(/finished in \d+\.\d+/);
     });
   });

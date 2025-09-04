@@ -158,7 +158,7 @@ describe('TicketsController', () => {
         });
 
         // Create some active tickets to be resolved
-        const accountant = await User.create({
+        await User.create({
           name: 'Accountant User',
           role: UserRole.accountant,
           companyId: company.id,
@@ -282,7 +282,7 @@ describe('TicketsController', () => {
 
       it('should prevent duplicate registrationAddressChange tickets', async () => {
         const company = await Company.create({ name: 'test' });
-        const secretary = await User.create({
+        await User.create({
           name: 'Secretary User',
           role: UserRole.corporateSecretary,
           companyId: company.id,
@@ -352,7 +352,7 @@ describe('TicketsController', () => {
 
     it('should return all tickets with associations', async () => {
       const company = await Company.create({ name: 'test company' });
-      const user = await User.create({
+      await User.create({
         name: 'Test User',
         role: UserRole.accountant,
         companyId: company.id,
@@ -381,12 +381,12 @@ describe('TicketsController', () => {
 
     it('should return multiple tickets when they exist', async () => {
       const company = await Company.create({ name: 'test company' });
-      const accountant = await User.create({
+      await User.create({
         name: 'Accountant',
         role: UserRole.accountant,
         companyId: company.id,
       });
-      const director = await User.create({
+      await User.create({
         name: 'Director',
         role: UserRole.director,
         companyId: company.id,
@@ -465,7 +465,7 @@ describe('TicketsController', () => {
 
     it('should maintain data consistency across operations', async () => {
       const company = await Company.create({ name: 'Consistency Test' });
-      const user = await User.create({
+      await User.create({
         name: 'Test User',
         role: UserRole.accountant,
         companyId: company.id,
