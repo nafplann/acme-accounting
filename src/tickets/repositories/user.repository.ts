@@ -12,7 +12,10 @@ export class UserRepository implements IUserRepository {
     return await User.findByPk(id);
   }
 
-  async findByCompanyAndRole(companyId: number, role: UserRole): Promise<User[]> {
+  async findByCompanyAndRole(
+    companyId: number,
+    role: UserRole,
+  ): Promise<User[]> {
     return await User.findAll({
       where: { companyId, role },
       order: [['createdAt', 'DESC']],

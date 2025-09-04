@@ -1,4 +1,8 @@
-import { TicketType, TicketStatus, TicketCategory } from '../../../db/models/Ticket';
+import {
+  TicketType,
+  TicketStatus,
+  TicketCategory,
+} from '../../../db/models/Ticket';
 
 export interface TicketResponseDto {
   id: number;

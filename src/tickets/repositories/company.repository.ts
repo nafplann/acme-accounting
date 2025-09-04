@@ -15,7 +15,7 @@ export class CompanyRepository implements ICompanyRepository {
 
   async findByIdWithTickets(id: number): Promise<Company | null> {
     return await Company.findByPk(id, {
-      include: [Ticket]
+      include: [Ticket],
     });
   }
 }

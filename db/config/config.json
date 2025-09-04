@@ -13,6 +13,12 @@
     "port": 5590,
     "username": "user",
     "password": "password",
-    "database": "task-test"
+    "database": "task-test",
+    "pool": {
+      "max": 5,
+      "min": 0,
+      "acquire": 30000,
+      "idle": 10000
+    }
   }
 }
